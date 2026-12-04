@@ -4,57 +4,6 @@
     experiment: [
       {
         name: 'EnabledA',
-        probability_weight: 0,
-        feature_association: {
-          enable_feature: [
-            'BraveDayZeroExperiment',
-            'BraveFreshNtpAfterIdleExperiment',
-          ],
-        },
-        param: [
-          {
-            name: 'variant',
-            value: 'A',
-          },
-        ],
-      },
-      {
-        name: 'EnabledB',
-        probability_weight: 100,
-        feature_association: {
-          enable_feature: [
-            'BraveDayZeroExperiment',
-            'BraveFreshNtpAfterIdleExperiment',
-          ],
-        },
-        param: [
-          {
-            name: 'variant',
-            value: 'B',
-          },
-        ],
-      },
-      {
-        name: 'Default',
-        probability_weight: 0,
-      },
-    ],
-    filter: {
-      min_version: '146.*',
-      max_version: '153.*',
-      channel: [
-        'RELEASE',
-      ],
-      platform: [
-        'ANDROID',
-      ],
-    },
-  },
-  {
-    name: 'BraveDayZeroStudyAndroid',
-    experiment: [
-      {
-        name: 'EnabledA',
         probability_weight: 3,
         feature_association: {
           enable_feature: [
