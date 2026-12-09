@@ -38,7 +38,7 @@
     experiment: [
       {
         name: 'Enabled',
-        probability_weight: 75,
+        probability_weight: 100,
         feature_association: {
           enable_feature: [
             'TransitionToUpstreamHttpsUpgrades',
@@ -51,7 +51,7 @@
       },
       {
         name: 'Default',
-        probability_weight: 25,
+        probability_weight: 0,
       },
     ],
     filter: {
@@ -71,7 +71,7 @@
     experiment: [
       {
         name: 'Enabled',
-        probability_weight: 25,
+        probability_weight: 50,
         feature_association: {
           enable_feature: [
             'TransitionToUpstreamHttpsUpgrades',
@@ -84,7 +84,7 @@
       },
       {
         name: 'Default',
-        probability_weight: 75,
+        probability_weight: 50,
       },
     ],
     filter: {
@@ -121,6 +121,33 @@
       channel: [
         'NIGHTLY',
         'BETA',
+      ],
+      platform: [
+        'IOS',
+      ],
+    },
+  },
+  {
+    name: 'TransitionToUpstreamHttpsUpgrade',
+    experiment: [
+      {
+        name: 'Enabled',
+        probability_weight: 25,
+        feature_association: {
+          enable_feature: [
+            'TransitionToUpstreamHttpsUpgrades',
+          ],
+        },
+      },
+      {
+        name: 'Default',
+        probability_weight: 75,
+      },
+    ],
+    filter: {
+      min_version: '155.1.99.24',
+      channel: [
+        'RELEASE',
       ],
       platform: [
         'IOS',
