@@ -6,6 +6,8 @@
 
 `finch_tracker` - NodeJS/TS console app to track seed changes. See https://github.com/brave/finch-data-private/#finch-tracker
 
+`kms_signer` AWS KMS signing tool (`ECDSA-P256-SHA256` and `COMPSIG-MLDSA44-ECDSA-P256-SHA256`).
+
 `proto` chromium protobuf files describing seed data format.
 
 `seed_tools` seed generator and related tools to create the seed from `/studies` directory.
