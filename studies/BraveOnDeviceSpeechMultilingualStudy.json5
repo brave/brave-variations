@@ -20,6 +20,7 @@
       min_version: '159.1.102.58',
       channel: [
         'NIGHTLY',
+        'BETA',
       ],
       platform: [
         'WINDOWS',

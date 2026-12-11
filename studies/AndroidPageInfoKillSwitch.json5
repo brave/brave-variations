@@ -1,0 +1,34 @@
+[
+  {
+    name: 'AndroidPageInfoKillSwitch',
+    consistency: 'PERMANENT',
+    experiment: [
+      {
+        name: 'Disabled_EmergencyKillSwitch',
+        probability_weight: 100,
+        feature_association: {
+          disable_feature: [
+            'AndroidPageInfoAsAppMenuItem',
+            'IPH_SiteControls',
+          ],
+        },
+      },
+    ],
+    filter: {
+      min_version: '158.*',
+      max_version: '160.*',
+      channel: [
+        'NIGHTLY',
+        'BETA',
+        'RELEASE',
+      ],
+      platform: [
+        'ANDROID',
+      ],
+      form_factor: [
+        'PHONE',
+        'FOLDABLE',
+      ],
+    },
+  },
+]
