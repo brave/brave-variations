@@ -3,6 +3,11 @@
 /node_modules/
 **/build/
 
+.env*
+keyset*.json
+*.crt
+*.key
+*.pem
 seed.bin
 serialnumber
 *.json.failed

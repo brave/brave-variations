@@ -24,19 +24,30 @@ A continuous integration server (CI) serializes and signs the updated seed file 
 
 ## Key Generation and Exchange
 
-On initial deployment and subsequent key rotations a new key pair has to be generated. The public key is exchanged by patching the hard-coded public key bytes in [variations_seed_store.cc](https://source.chromium.org/chromium/chromium/src/+/main:components/variations/variations_seed_store.cc;l=54;drc=5e751800f8e981ee6a18db8a8fa00883a851ecf7):
+On initial deployment and subsequent key rotations a new key pair has to be generated. Chromium pins three composite ML-DSA-44 + ECDSA P-256 public keys (`kPinnedHybridKeys`, Key IDs `1`, `2`, `3`) alongside the legacy ECDSA P-256 key (`kPublicKey`, Key ID `0`) in `components/variations/variations_seed_store.cc`. The signing tool in [crypto/](crypto/README.md) uses Google's [Tink](https://github.com/tink-crypto/tink-go) (`tink-go/v2` + `tink-go-awskms/v3`):
 
-1. Generate a key pair with `$ go run ./crypto/crypto_util.go keygen`.
-2. Update the [patched public key](https://github.com/brave/brave-core/blob/e2ded454bd2153e8e1a46be7ae13bbd540cf0d6d/chromium_src/components/variations/variations_seed_store.cc#L44-L53) in brave-core.
-3. Store the private key in a secure vault and ensure it is accessible by CI.
+1. Generate a Tink keyset (optionally envelope-encrypted with AWS KMS via `--kms_key_uri`):
+   `$ (cd crypto && go run ./cmd/keygen --output_keyset ./keyset.json --output_public_keyset ./keyset.pub.json [--kms_key_uri aws-kms://arn:...])`
+2. Export the C++ public key bytes (`$ (cd crypto && go run ./cmd/pubkey --keyset ./keyset.json --format cpp --key_id <1|2|3>)`) and update the patched pinned public keys in `brave-core` (`chromium_src/components/variations/variations_seed_store.cc`).
+3. Store the keyset (or AWS KMS-encrypted keyset) securely so it is accessible by CI.
+
+To generate an ECDSA P-256 keyset (Key ID `0`), pass `--type ecdsa-p256`.
+
+See [docs/hybrid-pq-seed-signatures.md](docs/hybrid-pq-seed-signatures.md) for full details on the upstream Chromium protocol (`X-Seed-Key-Ids`, `X-Seed-Signature`, server-side selection, CDN caveats, and rollout/key rotation).
 
 ## Seed Serialization, Signing and Serving
 
 The following steps are performed by CI to publish the updated seed file:
 
 1. Run `$ pnpm seed_tools create` to compile the protobuf.
-2. Sign the seed file with `$ go run /crypto/crypto_util.go sign`.
-3. Update the `X-Seed-Signature` response header.
+2. Sign the seed file (from `crypto/`, passing `--kms_key_uri` if the keyset is AWS KMS-encrypted):
+   - ML-DSA-44 + ECDSA P-256 signature (Key ID `1`, `2`, or `3`, formatted as `<key_id>:<base64_sig>`):
+     `$ (cd crypto && go run ./cmd/sign --keyset ./keyset_k1.json --key_id <1|2|3> --input ../seed.bin)`
+   - ECDSA P-256 signature (Key ID `0`, formatted as `<base64_sig>`; supports Tink JSON or legacy `privatekey.pem`):
+     `$ (cd crypto && go run ./cmd/sign --keyset ./privatekey.pem --key_id 0 --input ../seed.bin)`
+   - (Optional) Verify the generated signature:
+     `$ (cd crypto && go run ./cmd/verify --keyset ./keyset_k1.json --key_id <0|1|2|3> --signature "<sig>" --input ../seed.bin)`
+3. Update the `X-Seed-Signature` response header (selecting the signature based on the client's `X-Seed-Key-Ids` request header).
 4. Update the ETAG header with the contents of `serialnumber`.
 5. Gzip the seed and set `Content-Encoding: gzip` response header.
 
