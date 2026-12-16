@@ -17,7 +17,7 @@
       },
     ],
     filter: {
-      min_version: '160.1.103.23',
+      min_version: '160.1.102.70',
       channel: [
         'NIGHTLY',
         'BETA',
