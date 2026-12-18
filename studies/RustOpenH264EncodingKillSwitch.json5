@@ -12,6 +12,10 @@
           ],
         },
       },
+      {
+        name: 'Default',
+        probability_weight: 0,
+      },
     ],
     filter: {
       min_version: '159.*',
@@ -19,37 +23,6 @@
       channel: [
         'NIGHTLY',
         'BETA',
-      ],
-      platform: [
-        'LINUX',
-      ],
-      cpu_architecture: [
-        'X86_64',
-      ],
-    },
-  },
-  {
-    name: 'RustOpenH264EncodingKillSwitch',
-    consistency: 'PERMANENT',
-    experiment: [
-      {
-        name: 'Disabled_EmergencyKillSwitch',
-        probability_weight: 5,
-        feature_association: {
-          disable_feature: [
-            'RustOpenH264Encoding',
-          ],
-        },
-      },
-      {
-        name: 'Default',
-        probability_weight: 95,
-      },
-    ],
-    filter: {
-      min_version: '159.*',
-      max_version: '161.*',
-      channel: [
         'RELEASE',
       ],
       platform: [
