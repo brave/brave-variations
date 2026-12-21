@@ -1,0 +1,61 @@
+[
+  {
+    name: 'DisableSpeedreaderStudy',
+    experiment: [
+      {
+        name: 'Disabled',
+        probability_weight: 100,
+        feature_association: {
+          disable_feature: [
+            'Speedreader',
+          ],
+        },
+      },
+      {
+        name: 'Default',
+        probability_weight: 0,
+      },
+    ],
+    filter: {
+      min_version: '156.*',
+      channel: [
+        'NIGHTLY',
+      ],
+      platform: [
+        'WINDOWS',
+        'MAC',
+        'LINUX',
+      ],
+    },
+  },
+  {
+    name: 'DisableSpeedreaderStudy',
+    consistency: 'PERMANENT',
+    experiment: [
+      {
+        name: 'Disabled',
+        probability_weight: 50,
+        feature_association: {
+          disable_feature: [
+            'Speedreader',
+          ],
+        },
+      },
+      {
+        name: 'Default',
+        probability_weight: 50,
+      },
+    ],
+    filter: {
+      min_version: '156.*',
+      channel: [
+        'BETA',
+      ],
+      platform: [
+        'WINDOWS',
+        'MAC',
+        'LINUX',
+      ],
+    },
+  },
+]
