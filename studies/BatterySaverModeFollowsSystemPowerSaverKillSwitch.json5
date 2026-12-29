@@ -1,0 +1,33 @@
+[
+  {
+    name: 'BatterySaverModeFollowsSystemPowerSaverKillSwitch',
+    consistency: 'PERMANENT',
+    experiment: [
+      {
+        name: 'Disabled_EmergencyKillSwitch',
+        probability_weight: 100,
+        feature_association: {
+          disable_feature: [
+            'BatterySaverModeFollowsSystemPowerSaver',
+          ],
+        },
+      },
+      {
+        name: 'Default',
+        probability_weight: 0,
+      },
+    ],
+    filter: {
+      min_version: '159.*',
+      max_version: '162.*',
+      channel: [
+        'NIGHTLY',
+        'BETA',
+        'RELEASE',
+      ],
+      platform: [
+        'LINUX',
+      ],
+    },
+  },
+]
