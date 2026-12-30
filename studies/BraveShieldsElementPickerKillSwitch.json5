@@ -19,7 +19,6 @@
     ],
     filter: {
       channel: [
-        'BETA',
         'RELEASE',
       ],
       platform: [
