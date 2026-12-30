@@ -1,0 +1,36 @@
+[
+  {
+    name: 'RustOpenH264EncodingKillSwitch',
+    consistency: 'PERMANENT',
+    experiment: [
+      {
+        name: 'Disabled_EmergencyKillSwitch',
+        probability_weight: 100,
+        feature_association: {
+          disable_feature: [
+            'RustOpenH264Encoding',
+          ],
+        },
+      },
+      {
+        name: 'Default',
+        probability_weight: 0,
+      },
+    ],
+    filter: {
+      min_version: '159.*',
+      max_version: '161.*',
+      channel: [
+        'NIGHTLY',
+        'BETA',
+        'RELEASE',
+      ],
+      platform: [
+        'LINUX',
+      ],
+      cpu_architecture: [
+        'X86_64',
+      ],
+    },
+  },
+]

@@ -35,6 +35,13 @@
       "schedule": [
         "before 6am on tuesday"
       ]
+    },
+    {
+      "matchDatasources": [
+        "npm"
+      ],
+      "minimumReleaseAge": "7 days",
+      "internalChecksFilter": "strict"
     }
   ],
   "schedule": [
