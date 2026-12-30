@@ -19,7 +19,6 @@
     ],
     filter: {
       channel: [
-        'NIGHTLY',
         'BETA',
         'RELEASE',
       ],
