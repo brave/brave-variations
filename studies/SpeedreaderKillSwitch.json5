@@ -1,21 +1,16 @@
 [
   {
-    name: 'Speedreader TTS',
+    name: 'SpeedreaderKillSwitch',
+    consistency: 'PERMANENT',
     experiment: [
       {
-        name: 'Enabled',
+        name: 'Disabled_EmergencyKillSwitch',
         probability_weight: 100,
         feature_association: {
-          enable_feature: [
+          disable_feature: [
             'Speedreader',
           ],
         },
-        param: [
-          {
-            name: 'tts',
-            value: 'true',
-          },
-        ],
       },
       {
         name: 'Default',
@@ -23,7 +18,6 @@
       },
     ],
     filter: {
-      max_version: '155.*',
       channel: [
         'NIGHTLY',
         'BETA',
@@ -32,6 +26,7 @@
       platform: [
         'WINDOWS',
         'MAC',
+        'LINUX',
       ],
     },
   },
