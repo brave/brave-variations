@@ -23,6 +23,7 @@
       channel: [
         'NIGHTLY',
         'BETA',
+        'RELEASE',
       ],
       platform: [
         'LINUX',
